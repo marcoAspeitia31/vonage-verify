@@ -1,3 +1,5 @@
+import { randomInt } from 'node:crypto';
+
 /**
  * Generates a random numeric code with the specified length.
  *
@@ -10,8 +12,7 @@ export function generateCode(length = 6) {
   }
 
   const min = Math.pow(10, length - 1)
-  const max = Math.pow(10, length) - 1
+  const max = Math.pow(10, length)
 
-  const code = Math.floor(Math.random() * (max - min + 1)) + min
-  return code.toString()
+  return String(randomInt(min, max))
 }
