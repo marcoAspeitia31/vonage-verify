@@ -1,4 +1,5 @@
 import logger from "./logger.js";
+import { maskPhone } from "./maskPhone.js";
 
 /**
  * Sanitize and normalize a phone number so that it is in the Mexican international format.
@@ -18,7 +19,7 @@ import logger from "./logger.js";
  */
 function sanitizePhone(phoneNumber) {
 
-    logger.info(`[Utils] sanitizePhone:' ${phoneNumber}`);
+    logger.info(`[Utils] sanitizePhone: ${maskPhone(phoneNumber)}`);
 
     // If no number is received, null is returned
     if (!phoneNumber) return null;

@@ -1,6 +1,7 @@
 import { Auth } from '@vonage/auth';
 import { SMS } from '@vonage/sms';
 import logger from '../utils/logger.js';
+import { maskPhone } from '../utils/maskPhone.js';
 
 const credentials = new Auth({
   apiKey: process.env.VONAGE_API_KEY,
@@ -24,10 +25,10 @@ export async function sendSms(to, message) {
             text: message
         });
 
-        logger.info('[Vonage SMS] Raw response:', JSON.stringify(response, null, 2));
-
         const messageStatus = response.messages?.[0]?.status;
         const errorText = response.messages?.[0]?.['error-text'];
+
+        logger.info(`[Vonage SMS] Response status: ${messageStatus}, to: ${maskPhone(to)}`);
 
         if( messageStatus !== '0' ) {
 

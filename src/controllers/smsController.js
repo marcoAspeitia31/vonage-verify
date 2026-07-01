@@ -7,6 +7,7 @@ import { sendCodeSchema, verifyCodeSchema } from '../validators/smsValidator.js'
 import { isRateLimited, storeVerificationCode, verifyCode } from '../helpers/smsVerificationHelper.js';
 import { isPhoneBanned } from '../helpers/banHelper.js'; // al inicio del archivo
 import logger from '../utils/logger.js';
+import { maskPhone } from '../utils/maskPhone.js';
 
 /**
  * Send an SMS with a generated code to the specified number
@@ -36,7 +37,7 @@ export async function sendVerificationCode(req, res) {
       throw new Error('[E403] This phone number is temporarily banned');
     }
 
-    logger.info(`[sendVerificationCode] phone: ${phoneNumber}`);
+    logger.info(`[sendVerificationCode] phone: ${maskPhone(phoneNumber)}`);
 
     // Limitar por intentos recientes
     if (await isRateLimited(phoneNumber)) {
@@ -47,7 +48,7 @@ export async function sendVerificationCode(req, res) {
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
 
     await sendSms(phoneNumber, `Your verification code is: ${code}`);
-    logger.info(`[sendVerificationCode] SMS sent to: ${phoneNumber}`);
+    logger.info(`[sendVerificationCode] SMS sent to: ${maskPhone(phoneNumber)}`);
 
     await storeVerificationCode(phoneNumber, code, expiresAt);
     logger.info(`[sendVerificationCode] Code stored in MongoDB`);
@@ -90,7 +91,7 @@ export async function verifySmsCode(req, res) {
       throw new Error('[E403] This phone number is temporarily banned');
     }
 
-    logger.info(`[verifySmsCode] phone: ${phoneNumber}`);
+    logger.info(`[verifySmsCode] phone: ${maskPhone(phoneNumber)}`);
 
     const valid = await verifyCode(phoneNumber, code);
 

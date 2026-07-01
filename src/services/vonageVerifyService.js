@@ -2,6 +2,7 @@
 import { Auth } from '@vonage/auth';
 import { Verify } from '@vonage/verify';
 import logger from '../utils/logger.js';
+import { maskPhone } from '../utils/maskPhone.js';
 
 const credentials = new Auth({
   apiKey: process.env.VONAGE_API_KEY,
@@ -22,7 +23,7 @@ const verifyClient  = new Verify(credentials, options);
  * @link https://www.npmjs.com/package/%40vonage/server-sdk
  */
 export async function startVerification(phoneNumber) {
-    logger.info('[Vonage] Sending verification to:', phoneNumber);
+    logger.info('[Vonage] Sending verification to:', maskPhone(phoneNumber));
 
     try {
 

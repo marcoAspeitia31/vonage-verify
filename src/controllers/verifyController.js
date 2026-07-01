@@ -7,6 +7,7 @@ import { sanitizePhone } from '../utils/phoneSanitizer.js';
 import { sendResponse } from '../utils/sendResponse.js'
 import { parseError } from '../utils/parseError.js'
 import logger from '../utils/logger.js';
+import { maskPhone } from '../utils/maskPhone.js';
 
 /**
  * Controller to initiate SMS verification.
@@ -26,7 +27,7 @@ export async function startVerification(req, res) {
         // Sanitize and validate the phone number
         const phone = sanitizePhone(req.body.phone);
 
-        logger.info(`'[startVerification] phone:' ${phone}`);
+        logger.info(`[startVerification] phone: ${maskPhone(phone)}`);
 
         if (!phone) {
             return sendResponse(
