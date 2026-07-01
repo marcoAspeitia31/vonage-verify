@@ -90,7 +90,7 @@ export async function verifySmsCode(req, res) {
       throw new Error('[E403] This phone number is temporarily banned');
     }
 
-    logger.info(`[verifySmsCode] phone: ${phoneNumber}, code: ${code}`);
+    logger.info(`[verifySmsCode] phone: ${phoneNumber}`);
 
     const valid = await verifyCode(phoneNumber, code);
 

@@ -77,7 +77,7 @@ export async function checkVerification(req, res) {
 
         const { requestId, code } = req.body;
 
-        logger.info(`'[checkVerification] requestId:' ${requestId}, code: ${code}`);
+        logger.info(`[checkVerification] requestId: ${requestId}`);
 
         // Basic validation of required fields
         if (!requestId || !code) {
