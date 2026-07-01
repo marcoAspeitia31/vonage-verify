@@ -1,3 +1,16 @@
+const STATUS_MAP = {
+  E400: 400,
+  E403: 403,
+  E422: 422,
+  E429: 429,
+  E500: 500,
+  S001: 502,
+  S002: 400,
+  S500: 503,
+  V001: 400,
+  V002: 400,
+}
+
 /**
  * Parse an error message in the format "[E400] Error Message"
  *
@@ -13,9 +26,7 @@ export function parseError(err) {
   if (match) {
     const code = match[1]
     const message = match[2] || 'Unknown error'
-
-    // Map codes to HTTP status
-    const statusCode = code.startsWith('E4') || code.startsWith('V') ? 400 : 500
+    const statusCode = STATUS_MAP[code] ?? 500
 
     return { code, message, statusCode }
   }
