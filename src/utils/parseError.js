@@ -11,6 +11,12 @@ const STATUS_MAP = {
   V002: 400,
 }
 
+const PROVIDER_SAFE_MESSAGES = {
+  V001: 'Verification could not be started',
+  V002: 'Incorrect or expired code',
+  S001: 'SMS sending error',
+}
+
 /**
  * Parse an error message in the format "[E400] Error Message"
  *
@@ -25,7 +31,7 @@ export function parseError(err) {
 
   if (match) {
     const code = match[1]
-    const message = match[2] || 'Unknown error'
+    const message = PROVIDER_SAFE_MESSAGES[code] ?? (match[2] || 'Unknown error')
     const statusCode = STATUS_MAP[code] ?? 500
 
     return { code, message, statusCode }

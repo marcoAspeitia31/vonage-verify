@@ -36,13 +36,19 @@ export async function startVerification(phoneNumber) {
         logger.info('[Vonage Verify] Result:', result);
 
         if (result.status !== '0') {
-            logger.error('[Vonage Verify] Error de API:', result.error_text);
-            throw new Error(`[V001] ${result.error_text || 'Verification could not be started'}`);
+            logger.error('[Vonage Verify] API error:', {
+                status: result.status,
+                errorText: result.error_text,
+            });
+            throw new Error('[V001] Verification could not be started');
         }
 
         return result.request_id;
 
     } catch (err) {
+        if (err.message?.match(/^\[[A-Z0-9]+\]/)) {
+            throw err;
+        }
         logger.error('[Vonage Verify] Error de red o SDK:', err);
         throw new Error('[E500] Verification failed. Please try again later.');
     }
@@ -70,11 +76,18 @@ export async function checkVerification(requestId, code) {
         logger.info('[Vonage Verify] Verification:', result);
 
         if (result.status !== '0') {
-            throw new Error(`[V002] ${result.error_text || 'Incorrect or expired code'}`);
+            logger.error('[Vonage Verify] Verification failed:', {
+                status: result.status,
+                errorText: result.error_text,
+            });
+            throw new Error('[V002] Incorrect or expired code');
         }
 
         return true;
     } catch (err) {
+        if (err.message?.match(/^\[[A-Z0-9]+\]/)) {
+            throw err;
+        }
         logger.error('[Vonage Verify] Error en verificación:', err);
         throw new Error('[E500] The code could not be verified. Please try again.');
     }

@@ -32,13 +32,16 @@ export async function sendSms(to, message) {
 
         if( messageStatus !== '0' ) {
 
-            logger.error('[]Vonage SMS Failed:', errorText);
-            throw new Error(`[S001] SMS sending error: ${errorText || 'Unknown error'}`);
+            logger.error('[Vonage SMS] Failed:', errorText);
+            throw new Error('[S001] SMS sending error');
 
         }
 
         logger.info('[Vonage SMS] Succesfully sent');
     } catch (err) {
+        if (err.message?.match(/^\[[A-Z0-9]+\]/)) {
+            throw err;
+        }
         logger.error(`[Vonage SMS] Error: ${err}`);
         throw new Error('[S500] The SMS could not be sent. Please try again later.');
     }
